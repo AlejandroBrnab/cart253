@@ -45,6 +45,9 @@ let timer = {
     finished: false
 };
 
+// Stores when backwards words become available
+let reverseWordsStartTime = 10;
+
 /**
  * Loads the word data from the JSON file
  */
@@ -449,8 +452,13 @@ function createMistake(text) {
  */
 function createWord(text) {
 
-    // Randomly decides whether the word should appear backwards
-    let isReversed = random() < 0.25;
+    // Checks whether 10 seconds have passed since the game started
+    let elapsed = timer.started
+        ? (millis() - timer.startTime) / 1000
+        : 0;
+
+    // Only allows backwards words after 10 seconds
+    let isReversed = elapsed >= reverseWordsStartTime && random() < 0.25;
 
     // Reverses the word if selected
     let displayedText = isReversed

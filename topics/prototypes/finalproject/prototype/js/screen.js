@@ -74,7 +74,7 @@ function drawWord(word, hiddenColor) {
         fill(hiddenColor);
     }
 
-    text(word.displayText, word.x, word.y);
+    text(word.displayText || word.text, word.x, word.y);
 }
 
 /**
