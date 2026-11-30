@@ -449,10 +449,18 @@ function createMistake(text) {
  */
 function createWord(text) {
 
+    // Randomly decides whether the word should appear backwards
+    let isReversed = random() < 0.25;
+
+    // Reverses the word if selected
+    let displayedText = isReversed
+        ? text.split("").reverse().join("")
+        : text;
+
     textSize(19);
 
-    // Calculates the width of the new word
-    let wordWidth = textWidth(text) + 16;
+    // Calculates the width of the displayed word
+    let wordWidth = textWidth(displayedText) + 16;
 
     // Checks if the word is too wide for the canvas
     if (wordWidth > width - 20) {
@@ -465,15 +473,17 @@ function createWord(text) {
         let x = random(wordWidth / 2 + 10, width - wordWidth / 2 - 10);
         let y = random(120, 600);
 
-        // Checks if the position is available
-        if (isPositionAvailable(x, y, text)) {
+        // Checks whether the position is available
+        if (isPositionAvailable(x, y, displayedText)) {
 
             let word = {
                 text: text,
+                displayText: displayedText,
                 x: x,
                 y: y,
                 revealed: false,
-                revealedTime: 0
+                revealedTime: 0,
+                isReversed: isReversed
             };
 
             return word;
