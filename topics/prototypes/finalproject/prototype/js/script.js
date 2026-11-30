@@ -173,10 +173,10 @@ function checkWord() {
         if (typing.currentWord === word.text && !word.revealed) {
 
             // Adds extra time depending on the word length.
-            if (word.text.length < 8) {
+            if (word.text.length < 10) {
                 timer.duration += 1;
             }
-            else if (word.text.length >= 8 && word.text.length <= 10) {
+            else if (word.text.length >= 10 && word.text.length <= 15) {
                 timer.duration += 5;
             }
 
