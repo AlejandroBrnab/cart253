@@ -176,7 +176,7 @@ function checkWord() {
             if (word.text.length < 8) {
                 timer.duration += 1;
             }
-            else if (word.text.length > 8) {
+            else if (word.text.length >= 8 && word.text.length <= 10) {
                 timer.duration += 5;
             }
 
@@ -217,6 +217,7 @@ function checkWord() {
 
     // Adds the submitted word as a mistake if it wasn't found
     if (!foundWord) {
+        timer.duration -= 5;
         addMistake(typing.currentWord);
     }
 
