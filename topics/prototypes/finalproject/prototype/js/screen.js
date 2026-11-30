@@ -67,14 +67,40 @@ function drawMistakes() {
 /**
  * Draws an individual word
  */
+/**
+ * Draws an individual word
+ */
 function drawWord(word, hiddenColor) {
+    // Hides bombs that have already exploded
+    if (word.bombExploded) {
+        return;
+    }
+
+    // Changes the word color depending on its state
     if (word.revealed) {
         fill("#008000");
     } else {
         fill(hiddenColor);
     }
 
+    // Displays the word
     text(word.displayText || word.text, word.x, word.y);
+
+    // Displays the countdown for active time bombs
+    if (word.isBomb && !word.revealed && !word.bombExploded && timer.started) {
+
+        // Calculates the remaining bomb time
+        let elapsed = (millis() - word.bombStartTime) / 1000;
+        let remaining = max(0, bombSettings.duration - floor(elapsed));
+
+        // Displays the countdown below the word
+        fill("#d62828");
+        textSize(13);
+        text("BOMB: " + remaining, word.x, word.y + 18);
+
+        // Restores the regular text size
+        textSize(19);
+    }
 }
 
 /**

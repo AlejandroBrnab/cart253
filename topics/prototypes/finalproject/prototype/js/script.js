@@ -48,6 +48,16 @@ let timer = {
 // Stores when backwards words become available
 let reverseWordsStartTime = 10;
 
+// Stores the time bomb settings
+let bombSettings = {
+    // 1.00 for testing
+    chance: 0.10,
+    duration: 7,
+    penalty: 5,
+    // 10 for testing
+    bombStartTime: 25
+};
+
 /**
  * Loads the word data from the JSON file
  */
@@ -114,6 +124,8 @@ function draw() {
 
     // Displays the actual game
     else if (gameState === "playing") {
+        // Checks whether any time bombs have exploded
+        checkBombs();
 
         // Removes words that have been revealed for 5 seconds
         removeRevealedWords();
@@ -173,7 +185,8 @@ function checkWord() {
     // Checks the original words
     for (let word of words) {
 
-        if (typing.currentWord === word.text && !word.revealed) {
+        // Ignores words that have already been revealed or bombs that exploded
+        if (typing.currentWord === word.text && !word.revealed && !word.bombExploded) {
 
             // Adds extra time depending on the word length.
             if (word.text.length < 10) {
@@ -491,7 +504,12 @@ function createWord(text) {
                 y: y,
                 revealed: false,
                 revealedTime: 0,
-                isReversed: isReversed
+                isReversed: isReversed,
+
+                // Time bomb properties
+                isBomb: elapsed >= bombSettings.bombStartTime && random() < bombSettings.chance,
+                bombStartTime: 0,
+                bombExploded: false
             };
 
             return word;
@@ -651,4 +669,36 @@ function mousePressed() {
     }
 
     return false;
+}
+
+/**
+ * Checks whether any time bombs have exploded
+ */
+function checkBombs() {
+
+    // Checks every word in the game
+    for (let word of words) {
+
+        // Only checks active bombs that haven't been revealed
+        if (word.isBomb && !word.revealed && !word.bombExploded) {
+
+            // Starts the bomb countdown when the main timer starts
+            if (timer.started && word.bombStartTime === 0) {
+                word.bombStartTime = millis();
+            }
+
+            // Checks whether the bomb countdown has expired
+            if (
+                word.bombStartTime !== 0 &&
+                millis() - word.bombStartTime >= bombSettings.duration * 1000
+            ) {
+
+                // Marks the bomb as exploded
+                word.bombExploded = true;
+
+                // Removes 5 seconds from the main timer
+                timer.duration -= bombSettings.penalty;
+            }
+        }
+    }
 }
