@@ -50,12 +50,20 @@ let reverseWordsStartTime = 10;
 
 // Stores the time bomb settings
 let bombSettings = {
-    // 1.00 for testing
+    // 1.00 for testing. Write 0.10 after
     chance: 0.10,
     duration: 7,
     penalty: 5,
-    // 10 for testing
+    // 10 for testing. Write 25 after
     bombStartTime: 25
+};
+
+// Stores the overlapping word settings
+let overlapSettings = {
+    //write 1.00 for testing. Write 0.20 after
+    chance: 0.20,
+    // 10 for testing. Write 40 after
+    startTime: 40
 };
 
 /**
@@ -494,8 +502,13 @@ function createWord(text) {
         let x = random(wordWidth / 2 + 10, width - wordWidth / 2 - 10);
         let y = random(120, 600);
 
+        // Allows some words to overlap after 40 seconds
+        let canOverlap =
+            elapsed >= overlapSettings.startTime &&
+            random() < overlapSettings.chance;
+
         // Checks whether the position is available
-        if (isPositionAvailable(x, y, displayedText)) {
+        if (canOverlap || isPositionAvailable(x, y, displayedText)) {
 
             let word = {
                 text: text,
@@ -579,10 +592,6 @@ function isPositionAvailable(x, y, text) {
     // The position is available
     return true;
 }
-
-/**
- * Handles letters, ENTER and BACKSPACE
- */
 
 /**
  * Handles letters, ENTER and BACKSPACE

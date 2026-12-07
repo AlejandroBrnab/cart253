@@ -22,7 +22,7 @@ function drawTimer() {
     textAlign(CENTER, CENTER);
 
     if (!timer.started) {
-        text("Time: 0:40 (starts when you type)", width / 2, 95);
+        text("Time: 0:40 (starts when you type)", width / 2, 40);
     } else if (timer.finished) {
         text("Time's up!", width / 2, 95);
     } else {
@@ -64,9 +64,6 @@ function drawMistakes() {
     }
 }
 
-/**
- * Draws an individual word
- */
 /**
  * Draws an individual word
  */
@@ -203,7 +200,7 @@ function drawMenuScreen() {
     fill("#486581");
     textSize(19);
     text(
-        "How many words can you reveal before time runs out?",
+        "How many words can you reveal before you run out of time?",
         width / 2,
         205
     );
@@ -211,15 +208,17 @@ function drawMenuScreen() {
     // Game instructions
     fill("#164e63");
     textSize(23);
-    text("HOW TO PLAY", width / 2, 300);
+    text("INSTRUCTIONS", width / 2, 300);
 
     fill("#486581");
     textSize(17);
 
-    text("1. Find the hidden words on the screen.", width / 2, 350);
-    text("2. Type the complete word and press ENTER.", width / 2, 385);
-    text("3. Pay attention to capital letters, spaces and hyphens!", width / 2, 420);
-    text("4. You have 40 seconds to reveal all the words.", width / 2, 455);
+    text("1. You start the game with 40 seconds.", width / 2, 350);
+    text("2. Pay attention to capital letters, spaces and hyphens!", width / 2, 385);
+    text("3. Mispelled words are added onto the screen for you to guess.", width / 2, 420);
+    text("4. Some revealed words give +1 or +5 seconds. Mistakes hit you with a -5 seconds", width / 2, 455);
+    text("5. After some time backward words, bomb words (-5 seconds if not typed on time) and overlapping words appear.", width / 2, 485);
+    
 
     // Start button
     push();
