@@ -148,9 +148,15 @@ Some other links leading to other stuff.
 
 ### **Final Project**
 
-- *[Link to reflective journal](https://github.com/AlejandroBrnab/cart253/blob/main/ReflectiveJournal.md#2026-11-19)*
+- *[Link to reflective journal 1](https://github.com/AlejandroBrnab/cart253/blob/main/ReflectiveJournal.md#2026-11-19)*
+- *[Link to reflective journal 2](https://github.com/AlejandroBrnab/cart253/blob/main/ReflectiveJournal.md#2026-11-26)*
+- *[Link to reflective journal 3](https://github.com/AlejandroBrnab/cart253/blob/main/ReflectiveJournal.md#2026-12-03)*
+- *[Link to reflective journal 4](https://github.com/AlejandroBrnab/cart253/blob/main/ReflectiveJournal.md#2026-12-10)*
+
 
 #### Final Project Prototype
 
 - *[View online](https://alejandrobrnab.github.io/cart253/topics/prototypes/finalproject/prototype/index.html)*
 - *[View code](https://github.com/AlejandroBrnab/cart253/tree/main/topics/prototypes/finalproject/prototype)*
+
+![screenshot](./public/images/game.jpg)

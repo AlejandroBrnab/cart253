@@ -1,3 +1,8 @@
-<!-- # Array Prototype 2
+# Final Prototype: Word Reveal Game.
 
-[View this project online](https://alejandrobrnab.github.io/cart253/topics/prototypes/arrays/arrays-prototype-2/index.html) -->
+![screenshot](../../../../public/images/game.jpg)
+
+[View this project online](https://alejandrobrnab.github.io/cart253/topics/prototypes/finalproject/prototype/index.html)
+
+## Description
+This is a game prototype called Word Reveal Game and it was made for a course. 
